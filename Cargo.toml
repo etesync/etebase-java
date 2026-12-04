@@ -21,7 +21,7 @@ log = "0.4.6"
 log-panics = { version = "2.0", optional = true }
 android_logger = { version = "0.8", optional = true }
 jni-sys = "0.3.0"
-etebase = { git = "https://github.com/etesync/etebase-rs", rev = "ff14aadd7d5bdefee084e8266f0d2642ed268834", default-features = false }
+etebase = { version = "0.6.2", default-features = false }
 
 
 [features]
@@ -29,5 +29,3 @@ default = ["android"]
 android = ["android_logger", "log-panics"]
 jvm = []
 
-[patch.crates-io]
-remove_dir_all = { path = "patches/remove_dir_all" }

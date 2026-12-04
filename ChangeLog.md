@@ -1,6 +1,9 @@
 # Changelog
 
 ## Version 2.4.0
+* Update etebase-rs to 0.6.2
+  * Server URLs must now start with `http://` or `https://`
+  * `Account.loginKey`/`signupKey` require a key of exactly 32 bytes
 * Expose `Account.loginKey`/`signupKey`, `downloadContent`/`uploadContent` and `isMissingContent`
 * Relicense to BSD-3-Clause
 * New `com.etebase:client-jvm` artifact for desktop JVM (Linux, macOS and Windows on x86_64 and aarch64)
