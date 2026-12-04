@@ -14,7 +14,7 @@ crate-type = ["cdylib"]
 
 [build-dependencies]
 flapigen = { git = "https://github.com/tasn/flapigen-rs", rev = "d2fbb9bd8ecb4ead986c295bffcfe889d9f47e8c" }
-env_logger = "^0.7"
+env_logger = "0.11"
 
 [dependencies]
 log = "0.4.6"
