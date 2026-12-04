@@ -1,5 +1,14 @@
 # Changelog
 
+## Version 2.4.0
+* Expose `Account.loginKey`/`signupKey`, `downloadContent`/`uploadContent` and `isMissingContent`
+* Relicense to BSD-3-Clause
+* New `com.etebase:client-jvm` artifact for desktop JVM (Linux, macOS and Windows on x86_64 and aarch64)
+* Android: fix another 16 KB page size alignment issue
+* Build against libsodium 1.0.22
+* Update dependencies, fixing security advisories
+* Releases are now built and published to Maven Central by CI
+
 ## Version 2.3.2
 * Fix crash for Android devices older than Android 7 due to flapigen issue
 
