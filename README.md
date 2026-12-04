@@ -34,3 +34,21 @@ Start the build
 ```
 ./build.sh
 ```
+
+# Release
+
+Push a tag named `vX.Y.Z`, `vX.Y.Z-betaNN` or `vX.Y.Z-SNAPSHOT` (note the `v`): CI builds every native library and publishes `com.etebase:client` and `com.etebase:client-jvm` to Maven Central.
+To publish without a tag, run the Build workflow by hand on `master` and fill in the version (without the `v`).
+
+The publish job runs in the `Release` environment, which holds the Maven Central and signing secrets.
+In the repository settings, limit that environment's deployments to the `master` branch and `v*` tags.
+
+# Dependency verification
+
+Gradle checks every dependency against the SHA-256 checksums in `gradle/verification-metadata.xml`, so after adding or upgrading a dependency or plugin, regenerate it:
+
+```
+./gradlew --write-verification-metadata sha256 :client:assembleRelease :client-jvm:assemble
+```
+
+Review the new entries before committing them. If an IDE sync fails on an artifact that is not listed (sources jars, for example), run the same command with the task that fetches it.

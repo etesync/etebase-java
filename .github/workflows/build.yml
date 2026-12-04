@@ -50,7 +50,7 @@ jobs:
           target: ${{ matrix.target }}
           cache-key: android-${{ matrix.target }}
           rustflags: ""
-          cache: ${{ !startsWith(github.ref, 'refs/tags/') }}
+          cache: ${{ !startsWith(github.ref, 'refs/tags/') && !inputs.version }}
 
       - name: Install pinned Android NDK
         run: echo y | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;21.3.6528147"
@@ -133,7 +133,7 @@ jobs:
           target: ${{ matrix.target }}
           cache-key: desktop-${{ matrix.target }}
           rustflags: ""
-          cache: ${{ !startsWith(github.ref, 'refs/tags/') }}
+          cache: ${{ !startsWith(github.ref, 'refs/tags/') && !inputs.version }}
 
       - name: Build libsodium
         shell: bash
@@ -180,6 +180,8 @@ jobs:
 
   assemble:
     name: Assemble
+    # A publish run builds the same AAR and JAR in the publish job.
+    if: ${{ !(startsWith(github.ref, 'refs/tags/v') || (inputs.version && github.ref == 'refs/heads/master')) }}
     needs: [android-native, desktop-native]
     runs-on: ubuntu-24.04
     steps:
@@ -222,8 +224,9 @@ jobs:
 
   publish:
     name: Publish to Maven Central
-    if: startsWith(github.ref, 'refs/tags/v') || inputs.version
-    needs: [assemble, audit]
+    # Manual publishes only from master; also restrict the Release environment to master and v* tags.
+    if: startsWith(github.ref, 'refs/tags/v') || (inputs.version && github.ref == 'refs/heads/master')
+    needs: [android-native, desktop-native, audit]
     runs-on: ubuntu-24.04
     environment: Release
     permissions:
