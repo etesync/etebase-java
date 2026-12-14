@@ -1,5 +1,9 @@
 # Changelog
 
+## Version 2.4.1
+* Update etebase-rs to 0.6.5
+  * More informative error messages for failed server requests
+
 ## Version 2.4.0
 * Update etebase-rs to 0.6.2
   * Server URLs must now start with `http://` or `https://`
