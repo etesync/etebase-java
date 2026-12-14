@@ -7,7 +7,7 @@ A Java/Android library for Etebase
 
 This package is implemented in Rust and exposes a Java API for people to use.
 
-[![Maven Central](https://img.shields.io/maven-central/v/com.etebase/client.svg?label=Maven%20Central)](https://search.maven.org/search?q=g:%22com.etebase%22%20AND%20a:%22client%22)
+[![Maven Central](https://img.shields.io/maven-central/v/com.etebase/client.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/com.etebase/client)
 ![GitHub tag](https://img.shields.io/github/tag/etesync/etebase-java.svg)
 [![Chat on freenode](https://img.shields.io/badge/chat-IRC%20|%20Matrix%20|%20Web-blue.svg)](https://www.etebase.com/community-chat/)
 
