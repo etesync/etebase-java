@@ -208,6 +208,9 @@ jobs:
       - name: Assemble
         run: ./gradlew :client:assembleRelease :client-jvm:assemble
 
+      - name: Test (desktop JVM, linux-x86_64)
+        run: ./gradlew :client-jvm:test
+
       - name: Upload AAR
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
