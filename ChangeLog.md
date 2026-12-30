@@ -1,5 +1,13 @@
 # Changelog
 
+## Version 2.5.0
+* Update etebase-rs to 0.7.0
+  * Replace libsodium with pure-Rust crypto. Data stays byte-for-byte compatible, so existing accounts and data keep working
+  * Content with repeated chunks (e.g. over 16 KiB of zeros or repeated text) was saved with wrong chunk indices, so reading it failed or returned the chunks in the wrong order. Such content is now saved correctly. Content already saved this way by earlier versions cannot be recovered
+  * Decrypting a truncated ciphertext now returns an error instead of panicking
+  * Encrypting to a small-order (invalid) public key now returns an error
+* No longer bundles libsodium
+
 ## Version 2.4.1
 * Update etebase-rs to 0.6.5
   * More informative error messages for failed server requests
